@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarjeta para Pecas 💖</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #ffe6f0, #fff0f5);
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .card {
+    position: relative;
+    background: #fff0f5;
+    padding: 40px 30px;
+    border-radius: 25px;
+    box-shadow: 0 0 30px rgba(255, 182, 193, 0.6);
+    text-align: center;
+    max-width: 500px;
+    z-index: 10;
+    transition: transform 0.3s;
+  }
+
+  .card:hover {
+    transform: scale(1.05);
+  }
+
+  .card h1 {
+    color: #ff69b4;
+    font-size: 2em;
+    margin-bottom: 20px;
+    text-shadow: 0 0 5px #fff0f5, 0 0 10px #ff69b4;
+    transition: text-shadow 0.3s;
+  }
+
+  .card:hover h1 {
+    text-shadow: 0 0 10px #fff0f5, 0 0 20px #ff1493;
+  }
+
+  .card p {
+    font-size: 1.3em;
+    color: #ff1493;
+    margin: 15px 0;
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+    text-shadow: 0 0 3px #fff0f5;
+  }
+
+  .card p:nth-child(2) { animation-delay: 1s; }
+  .card p:nth-child(3) { animation-delay: 3s; }
+  .card p:nth-child(4) { animation-delay: 5s; }
+  .card p:nth-child(5) { animation-delay: 7s; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+  }
+
+  .heart, .flower, .sparkle {
+    position: absolute;
+    font-size: 1.5em;
+    animation: float 6s infinite linear;
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.8;}
+    50% { transform: translateY(-200px) rotate(180deg); opacity: 1;}
+    100% { transform: translateY(-400px) rotate(360deg); opacity: 0;}
+  }
+
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: pink;
+    opacity: 0.8;
+    top: -10px;
+    animation: confettiFall linear infinite;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <h1>Para mi Pecas 💖</h1>
+  <p>Te quiero mucho.</p>
+  <p>Valoro mucho nuestra amistad.</p>
+  <p>Gracias por siempre estar 💐💖</p>
+  <p>¡Que nuestra amistad siga creciendo cada día! 🌷💕</p>
+</div>
+
+<!-- Corazones flotando -->
+<div class="heart" style="left: 10%; animation-duration:5s;">❤️</div>
+<div class="heart" style="left: 30%; animation-duration:7s;">💖</div>
+<div class="heart" style="left: 50%; animation-duration:6s;">💕</div>
+<div class="heart" style="left: 70%; animation-duration:8s;">💓</div>
+<div class="heart" style="left: 90%; animation-duration:5.5s;">💗</div>
+
+<!-- Flores flotando -->
+<div class="flower" style="left: 20%; animation-duration:6s;">🌸</div>
+<div class="flower" style="left: 40%; animation-duration:7s;">🌷</div>
+<div class="flower" style="left: 60%; animation-duration:5s;">💐</div>
+<div class="flower" style="left: 80%; animation-duration:6.5s;">🌺</div>
+
+<!-- Confeti de fondo -->
+<script>
+  for (let i = 0; i < 40; i++) {
+    let confetti = document.createElement('div');
+    confetti.className = 'confetti';
+    confetti.style.left = Math.random() * 100 + 'vw';
+    confetti.style.animationDuration = (Math.random() * 5 + 5) + 's';
+    confetti.style.background = ['#ffb6c1','#ff69b4','#ff1493','#fff0f5','#ffc0cb'][Math.floor(Math.random()*5)];
+    document.body.appendChild(confetti);
+  }
+
+  // Función para explotar corazones y flores al pasar el cursor
+  const card = document.getElementById('card');
+  card.addEventListener('mousemove', (e) => {
+    for (let i = 0; i < 3; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = e.clientX + (Math.random()*30-15) + 'px';
+      heart.style.top = e.clientY + (Math.random()*30-15) + 'px';
+      heart.style.fontSize = (Math.random()*20 + 15) + 'px';
+      heart.style.opacity = 1;
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1000);
+
+      const flower = document.createElement('div');
+      flower.className = 'flower';
+      flower.style.left = e.clientX + (Math.random()*30-15) + 'px';
+      flower.style.top = e.clientY + (Math.random()*30-15) + 'px';
+      flower.style.fontSize = (Math.random()*20 + 15) + 'px';
+      flower.style.opacity = 1;
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 1000);
+    }
+  });
+</script>
+
+</body>
+</html>
